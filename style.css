@@ -1,0 +1,8 @@
+body{
+    background-color: black;
+}
+
+#size {
+    position: relative;
+    z-index: 3;
+}
