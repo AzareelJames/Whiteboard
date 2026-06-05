@@ -55,11 +55,30 @@ addEventListener("keypress", e => {
     if (e.key.toLowerCase() !== "e") return;
     eraser = !eraser;
 });
-addEventListener("keypress", e => {
-    if (e.key.toLowerCase() !== "c") return;
-    ctx.clearRect(0, 0, board.width, board.height);
-    size.value = 5;
-});
+function resizeCanvas() {
+    const tmp = document.createElement("canvas");
+    tmp.width = board.width || 1;
+    tmp.height = board.height || 1;
+    const tctx = tmp.getContext("2d");
+    tctx.drawImage(board, 0, 0);
+
+    const saved = {
+        lineWidth: ctx.lineWidth,
+        strokeStyle: ctx.strokeStyle,
+        lineCap: ctx.lineCap,
+        lineJoin: ctx.lineJoin
+    };
+
+    board.width = window.innerWidth;
+    board.height = window.innerHeight;
+
+    ctx.lineWidth = saved.lineWidth;
+    ctx.strokeStyle = saved.strokeStyle;
+    ctx.lineCap = saved.lineCap;
+    ctx.lineJoin = saved.lineJoin;
+
+    ctx.drawImage(tmp, 0, 0);
+}
 
 
 let preCond = eraser;
