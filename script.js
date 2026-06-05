@@ -7,13 +7,6 @@ board.style.backgroundColor = "#ffffff";
 
 const size = document.getElementById("size");
 
-function resizeCanvas() {
-    board.width = window.innerWidth;
-    board.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
-
 document.body.appendChild(board);
 
 const ctx = board.getContext("2d");
@@ -23,14 +16,17 @@ ctx.lineCap = "round";
 ctx.lineJoin = "round";
 
 let isDrawing = false;
+let lastX = 0, lastY = 0;
 let eraser = false;
-let lastX = 0;
-let lastY = 0;
+let preCond = false;
 
 function startDrawing(e) {
     isDrawing = true;
     [lastX, lastY] = [e.clientX, e.clientY];
 }
+
+resizeCanvasPreserve();
+window.addEventListener("resize", resizeCanvasPreserve);
 
 function draw(e) {
     if (!isDrawing) return;
@@ -55,7 +51,7 @@ addEventListener("keypress", e => {
     if (e.key.toLowerCase() !== "e") return;
     eraser = !eraser;
 });
-function resizeCanvas() {
+function resizeCanvasPreserve() {
     const tmp = document.createElement("canvas");
     tmp.width = board.width || 1;
     tmp.height = board.height || 1;
@@ -79,10 +75,6 @@ function resizeCanvas() {
 
     ctx.drawImage(tmp, 0, 0);
 }
-
-
-let preCond = eraser;
-
 
 setInterval(() => {
     ctx.lineWidth = size.value;
