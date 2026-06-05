@@ -39,6 +39,17 @@ function draw(e) {
     [lastX, lastY] = [e.clientX, e.clientY];
 }
 
+
+addEventListener("keypress", (ev) => {
+    if (ev.key.toLowerCase() !== "c") return;
+    ctx.clearRect(0, 0, board.width, board.height);
+    if (size) {
+        size.value = 5;
+        ctx.lineWidth = size.value;
+    }
+});
+
+
 function stopDrawing() {
     isDrawing = false;
 }
